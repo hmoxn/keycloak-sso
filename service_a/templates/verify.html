@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h2>확인서 검증</h2><p class="muted">확인서 내용과 서명을 넣으면 Study Hub의 공개키로 위조 여부를 확인합니다.</p>
+{% if result is not none %}<div class="card">{% if result %}<span class="ok">검증 성공 - Study Hub가 발급한 확인서가 맞습니다.</span>{% else %}<span class="bad">검증 실패 - 내용이 바뀌었거나 서명이 올바르지 않습니다.</span>{% endif %}</div>{% endif %}
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><p>확인서 내용</p><textarea name="text" rows="3">{{ text }}</textarea><p>서명</p><textarea name="signature" rows="2">{{ signature }}</textarea><p><button>검증</button></p></form>
+<div class="card"><b>공개키</b><pre>{{ pem }}</pre></div>{% endblock %}

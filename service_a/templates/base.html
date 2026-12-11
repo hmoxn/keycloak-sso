@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>INU Study Hub</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#222;background:#f5f7fa}
+header{background:#1f4e9e;color:#fff;padding:14px 0}.in{max-width:880px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:20px}
+header b{font-size:19px}header a{color:#fff;text-decoration:none;opacity:.9}header .sp{flex:1}
+main{max-width:880px;margin:28px auto;padding:0 20px}h2{margin:0 0 6px}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px 18px;margin:12px 0}
+button,.btn{background:#1f4e9e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.sub{background:#fff;color:#1f4e9e;border:1px solid #1f4e9e}.row{display:flex;align-items:center;gap:12px}.row>div{flex:1}
+.muted{color:#777;font-size:13px}.ok{color:#14804a;font-weight:700}.bad{color:#c0392b;font-weight:700}
+textarea,input[type=text]{width:100%;font:inherit;padding:9px;border:1px solid #ccc;border-radius:6px}
+code,pre{font:12px/1.5 Menlo,monospace;word-break:break-all;white-space:pre-wrap;color:#555}
+table{border-collapse:collapse;width:100%}th{text-align:left;width:170px;color:#555;font-weight:600}td,th{padding:6px 4px;border-bottom:1px solid #eee;word-break:break-all;vertical-align:top}form{margin:0}
+</style></head><body><header><div class="in"><b>INU Study Hub</b><a href="/studies">스터디</a><a href="/verify">확인서 검증</a><span class="sp"></span>
+{% if user %}<a href="/token">{{ fullname }} 님</a><form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sub">로그아웃</button></form>
+{% else %}<a class="btn sub" style="color:#1f4e9e" href="/login">로그인</a>{% endif %}</div></header><main>{% block body %}{% endblock %}</main></body></html>

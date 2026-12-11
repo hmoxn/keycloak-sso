@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>내 로그인 정보 (ID Token)</h2>
+<p class="muted">Keycloak이 발급한 ID Token입니다. 공개키(JWKS)로 서명을 검증한 뒤의 내용만 보여줍니다.</p>
+<div class="card"><b>서명 검증</b> <span class="ok">성공</span>
+<table><tr><th>알고리즘 (alg)</th><td>{{ header.alg }}</td></tr><tr><th>키 ID (kid)</th><td>{{ header.kid }}</td></tr></table></div>
+<div class="card"><table>
+{% for k, d in rows %}<tr><th>{{ k }}</th><td>{{ user[k] }}</td><td class="muted">{{ d }}</td></tr>{% endfor %}
+</table></div>{% endblock %}

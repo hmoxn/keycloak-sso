@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h2>모집 중인 스터디</h2><p class="muted">{{ fullname }} 님으로 로그인되어 있습니다.</p>
+{% for s in rows %}<div class="card row"><div><b>{{ s.title }}</b><br><span class="muted">{{ s.place }} · {{ s.time }} · 참여 {{ s.cnt }}명</span></div>
+{% if s.joined %}<span class="ok">참여 중</span><a class="btn sub" href="/studies/{{ s.id }}/cert">참여확인서</a>{% else %}<form method="post" action="/studies/{{ s.id }}/join"><input type="hidden" name="csrf" value="{{ csrf }}"><button>참여하기</button></form>{% endif %}</div>{% endfor %}{% endblock %}

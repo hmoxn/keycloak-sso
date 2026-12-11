@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<div class="card" style="text-align:center;padding:50px"><h2>같이 공부할 사람을 찾아보세요</h2><p class="muted">스터디에 참여하고, 위조할 수 없는 참여확인서를 발급받을 수 있습니다.</p>
+{% if user %}<a class="btn" href="/studies">스터디 보러가기</a>{% else %}<p>현재 <b>로그인되지 않은 상태</b>입니다.</p><a class="btn" href="/login">INU SSO로 로그인</a>{% endif %}</div>{% endblock %}

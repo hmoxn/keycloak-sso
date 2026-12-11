@@ -1,0 +1,19 @@
+# Keycloak 단일 컨테이너 (실습용 dev 모드, 세션/설정은 컨테이너 내부 H2 DB에 저장)
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    container_name: inu-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # realm 파일 안의 ${CLIENT_A_SECRET} 같은 자리표시자를 이 값으로 치환
+      CLIENT_A_SECRET: ${CLIENT_A_SECRET}
+      CLIENT_B_SECRET: ${CLIENT_B_SECRET}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/realm-inu-sso.json:/opt/keycloak/data/import/realm-inu-sso.json:ro
+    extra_hosts:
+      # 컨테이너 안의 Keycloak이 내 PC(호스트)의 서비스 A/B로 백채널 로그아웃 요청을 보낼 수 있게
+      - "host.docker.internal:host-gateway"

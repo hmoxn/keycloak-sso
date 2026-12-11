@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<div class="card" style="text-align:center;padding:50px"><h2>나만 볼 수 있는 메모장</h2><p class="muted">메모는 AES-256-GCM으로 암호화되어 저장됩니다.</p>
+{% if user %}<a class="btn" href="/notes">내 메모 보기</a>{% else %}<p>현재 <b>로그인되지 않은 상태</b>입니다.</p><a class="btn" href="/login">INU SSO로 로그인</a>{% endif %}</div>{% endblock %}

@@ -1,0 +1,88 @@
+{
+  "realm": "inu-sso",
+  "displayName": "INU SSO",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["ko", "en"],
+  "defaultLocale": "ko",
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "accessTokenLifespan": 300,
+  "clients": [
+    {
+      "clientId": "inu-study-hub",
+      "name": "Service A - INU Study Hub",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${CLIENT_A_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:9000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:9000/callback"],
+      "webOrigins": ["http://localhost:9000"],
+      "frontchannelLogout": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:9000/",
+        "backchannel.logout.url": "http://host.docker.internal:9000/backchannel-logout",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      }
+    },
+    {
+      "clientId": "inu-secret-note",
+      "name": "Service B - INU Secret Note",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${CLIENT_B_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:9001",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:9001/callback"],
+      "webOrigins": ["http://localhost:9001"],
+      "frontchannelLogout": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:9001/",
+        "backchannel.logout.url": "http://host.docker.internal:9001/backchannel-logout",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "student01",
+      "enabled": true,
+      "email": "student01@inu.example",
+      "emailVerified": true,
+      "firstName": "인천",
+      "lastName": "김",
+      "credentials": [{ "type": "password", "value": "Inu-Test-2026!", "temporary": false }]
+    },
+    {
+      "username": "student02",
+      "enabled": true,
+      "email": "student02@inu.example",
+      "emailVerified": true,
+      "firstName": "송도",
+      "lastName": "이",
+      "credentials": [{ "type": "password", "value": "Inu-Test-2026!", "temporary": false }]
+    }
+  ]
+}
